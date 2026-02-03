@@ -1,5 +1,5 @@
 {
-  "productName": "Clone Hero Inventory",
+  "productName": "Rhythm Game Analyzer",
   "version": "0.1.0",
   "identifier": "com.clonehero.inventory",
   "build": {
@@ -11,7 +11,7 @@
   "app": {
     "windows": [
       {
-        "title": "Clone Hero Inventory",
+        "title": "Rhythm Game Analyzer",
         "width": 1200,
         "height": 800,
         "resizable": true,

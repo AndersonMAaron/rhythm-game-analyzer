@@ -1,4 +1,4 @@
-# Clone Hero Inventory
+# Rhythm Game Analyzer
 
 A desktop application for viewing and managing your Clone Hero song library with score tracking.
 
@@ -98,7 +98,7 @@ This version has been simplified:
 ## Project Structure
 
 ```
-clone-hero-inventory/
+rhythm-game-analyzer/
 ├── src/                    # React frontend
 │   ├── App.tsx            # Main application component
 │   ├── main.tsx           # React entry point

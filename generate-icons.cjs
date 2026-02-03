@@ -1,7 +1,6 @@
 const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
-const toIco = require('to-ico');
 
 // Create a simple colored square as the base icon
 const size = 512;
@@ -57,7 +56,8 @@ async function generateIcons() {
   }
   
   // Convert PNGs to ICO format
-  const icoBuffer = await toIco(icoBuffers);
+  const { default: pngToIco } = await import('png-to-ico');
+  const icoBuffer = await pngToIco(icoBuffers);
   fs.writeFileSync(path.join(iconsDir, 'icon.ico'), icoBuffer);
 
   // For .icns (macOS), just use a large PNG for now

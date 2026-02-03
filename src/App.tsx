@@ -60,6 +60,7 @@ interface Song {
   star_power_sections?: [number, number][]; // Array of [start_tick, end_tick]
   note_chart?: [number, number][]; // Array of [tick, color] for each note
   chord_data?: number[]; // Max simultaneous notes at each second
+  chart_file_type?: string; // Type of chart file parsed: "chart" or "mid"
 }
 
 type SortField = "name" | "artist" | "plays" | "score" | "density" | "percentage";
@@ -1301,7 +1302,7 @@ function App() {
   return (
     <div className="container">
       <header>
-        <h1>🎸 Clone Hero Inventory</h1>
+        <h1>🎸 Rhythm Game Analyzer</h1>
         <div className="button-group">
           <button onClick={selectSongsFolder} disabled={loading}>
             📁 Select Songs Folder
@@ -1445,7 +1446,7 @@ function App() {
       )}
 
       {!loading && songs.length === 0 && (
-        <div className="empty-state">
+        <div className="empty-state" style={{ textAlign: "center" }}>
           {!hasScanned ? (
             <>
               <p>👆 Select a folder containing Clone Hero songs to get started</p>
@@ -1521,6 +1522,9 @@ function App() {
                   {selectedSong.charter && <p><strong>Charter:</strong> {selectedSong.charter}</p>}
                   {selectedSong.song_length && (
                     <p><strong>Length:</strong> {Math.floor(selectedSong.song_length / 60000)}:{String(Math.floor((selectedSong.song_length % 60000) / 1000)).padStart(2, '0')}</p>
+                  )}
+                  {selectedSong.chart_file_type && (
+                    <p><strong>Chart File:</strong> notes.{selectedSong.chart_file_type}</p>
                   )}
                 </div>
 

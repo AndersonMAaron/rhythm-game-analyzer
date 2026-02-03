@@ -77,6 +77,7 @@ struct Song {
     star_power_sections: Option<Vec<(u32, u32)>>, // Vec of (start_tick, end_tick) for SP sections
     note_chart: Option<Vec<(u32, u32)>>, // Vec of (tick, color) for each note (0=green, 1=red, 2=yellow, 3=blue, 4=orange)
     chord_data: Option<Vec<u32>>, // Number of simultaneous notes at each second (chord density over time)
+    chart_file_type: Option<String>, // Type of chart file parsed: "chart" or "mid"
 }
 
 #[tauri::command]
@@ -142,7 +143,8 @@ fn scan_directory(dir: &PathBuf, songs: &mut Vec<Song>) -> Result<(), String> {
                                 song.star_power_sections = Some(star_power_sections);
                                 song.note_chart = Some(note_chart);
                                 song.chord_data = Some(chord_data);
-                                println!("Chart stats: {} notes, {:.1} notes/5sec, {:.1}% DragonForce", 
+                                song.chart_file_type = Some("chart".to_string());
+                                println!("Chart stats: {} notes, {:.1} notes/5sec, {:.1}% DragonForce",
                                     total_notes, note_density, dragonforce_percent);
                             }
                         } else if mid_path.exists() {
@@ -157,7 +159,8 @@ fn scan_directory(dir: &PathBuf, songs: &mut Vec<Song>) -> Result<(), String> {
                                 song.star_power_sections = Some(star_power_sections);
                                 song.note_chart = Some(note_chart);
                                 song.chord_data = Some(chord_data);
-                                println!("MIDI stats: {} notes, {:.1} notes/5sec, {:.1}% DragonForce", 
+                                song.chart_file_type = Some("mid".to_string());
+                                println!("MIDI stats: {} notes, {:.1} notes/5sec, {:.1}% DragonForce",
                                     total_notes, note_density, dragonforce_percent);
                             }
                         }
@@ -219,6 +222,7 @@ fn parse_song_ini(path: &PathBuf) -> Result<Song, String> {
         star_power_sections: None,
         note_chart: None,
         chord_data: None,
+        chart_file_type: None,
     };
 
     for line in content.lines() {
