@@ -1,0 +1,8 @@
+src-tauri/target*
+**/target*
+
+node_modules/*
+
+.vite/*
+
+_bk
